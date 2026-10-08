@@ -661,15 +661,14 @@ public class PhotoBooth extends PApplet implements IGui {
             }
 
             if (state == MainActivity.LIVE_VIEW_STATE) {
-                text("Live", 50, height - IGui.MID_FONT_SIZE);
+                text("Live", 24, height - IGui.MID_FONT_SIZE);
             } else if (state == MainActivity.REVIEW_PHOTO_STATE) {
-                text("Review", 50, height - IGui.MID_FONT_SIZE);
+                text("Review", 24, height - IGui.MID_FONT_SIZE);
             } else if (state == MainActivity.REVIEW_AI_EDIT_STATE) {
-                text("Review", 50, height - IGui.MID_FONT_SIZE);
+                text("Review", 24, height - IGui.MID_FONT_SIZE);
             }
-            text(sMode, 50, height - 96);
+            text(sMode, 24, height - 96);
 
-            //if (mainActivity.state == MainActivity.LIVE_VIEW_STATE) {
             if (state == MainActivity.LIVE_VIEW_STATE) {
                 textAlign(CENTER);
                 if (parameters.isPhotoBoothCameraMode()) {
@@ -691,14 +690,14 @@ public class PhotoBooth extends PApplet implements IGui {
             } else if (state == MainActivity.REVIEW_PHOTO_STATE) {
                 textAlign(RIGHT);
                 fill(lightgreen);
-                text("Print", width - 50, height - IGui.MID_FONT_SIZE);
+                text("Print", width - 36, height - IGui.MID_FONT_SIZE);
                 if (parameters.getSbsCropPrint() && displayMode == DisplayMode.SBS) {
-                    text("Crop", width - 50, height - 96);
+                    text("Crop", width - 36, height - 96);
                 }
             } else if (state == MainActivity.REVIEW_AI_EDIT_STATE) {
                 textAlign(RIGHT);
                 fill(lightmagenta);
-                text("AI Edit", width - 50, height - IGui.MID_FONT_SIZE);
+                text("AI Edit", width - 36, height - IGui.MID_FONT_SIZE);
 
             }
         }
@@ -1961,7 +1960,12 @@ public class PhotoBooth extends PApplet implements IGui {
         if (showMenu) {
             int keyCode = gui.mousePressed(x, y);
             if (keyCode > 0)
-                mainActivity.onKeyUp(keyCode, null);
+                mainActivity.runOnUiThread(new Runnable() {
+                    public void run() {
+                        mainActivity.onKeyUp(keyCode, null);
+                    }
+                });
+            //mainActivity.onKeyUp(keyCode, null);
             return;
         }
         // upper right corner is shutter release when menu button is not visible

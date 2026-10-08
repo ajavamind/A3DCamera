@@ -1,6 +1,7 @@
 package com.andymodla.a3dcamera;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.net.nsd.NsdManager;
 import android.net.nsd.NsdServiceInfo;
 import android.util.Log;
@@ -97,11 +98,9 @@ public class ImageSender {
                     // Success! The receiver now has the intent to download.
                 }
             } catch (Exception e) {
-                //e.printStackTrace();
                 Log.d(TAG, "Exception in sendUrlToReceiver: " + e.getMessage());
             } finally {
-                // Stop discovery to save battery once sent
-                //nsdManager.stopServiceDiscovery(discoveryListener);
+
             }
         }).start();
     }
@@ -118,10 +117,48 @@ public class ImageSender {
                 //e.printStackTrace();
                 Log.d(TAG, "Exception in sendUrlToReceiver: " + e.getMessage());
             } finally {
-                // Stop discovery to save battery once sent
-                //nsdManager.stopServiceDiscovery(discoveryListener);
+
             }
         }).start();
     }
+
+    /**
+     * Send image to local RFDetr client frontend to RFDetr AI model server
+     * @param ip
+     * @param port
+     * @param bitmap
+     */
+    private void sendImageToDetector(String ip, int port, Bitmap bitmap) {
+        // local RFdetr AI model at ip:port
+
+        if (ip == null || ip.isEmpty() || port <= 0 || bitmap == null)
+            return;
+
+        // Construct the URL for our HTTPD server
+        String fullUrl = "http://" + ip + ":" + port ;
+        // Creates a new client sharing the same connection pool but with custom timeouts
+        Log.d(TAG, "Image detector endpoint: " + fullUrl);
+        //OkHttpClient extendedClient = httpClient.newBuilder")
+        OkHttpClient extendedClient = httpClient.newBuilder()
+                .readTimeout(60, TimeUnit.SECONDS)
+                .connectTimeout(60, TimeUnit.SECONDS)
+                .build();
+
+        new Thread(() -> {
+            try {
+                Request request = new Request.Builder().url(fullUrl).build();
+                try (Response response = extendedClient.newCall(request).execute()) {
+                    // Success! The receiver now has the intent to download.
+                }
+            } catch (Exception e) {
+                //e.printStackTrace();
+                Log.d(TAG, "Exception in sendUrlToReceiver: " + e.getMessage());
+            } finally {
+
+            }
+        }).start();
+    }
+
+
 }
 

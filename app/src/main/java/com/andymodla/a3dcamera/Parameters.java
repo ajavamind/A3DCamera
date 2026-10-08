@@ -724,7 +724,7 @@ class ParamStore {
             ParamStore isAiEditStore = new ParamStore(
                     "ai", "isAiEdit", "AI Edit",
                     "getIsAiEdit", "setIsAiEdit", boolean.class, "false",
-                    "Turns on AI Edit mode to launch another application that prompts AI to edit a photo."
+                    "Turns on AI Edit mode to launch an application to edit a photo using prompts."
             );
 
             ParamStore title1Store = new ParamStore(
